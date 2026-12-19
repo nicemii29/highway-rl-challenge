@@ -3,7 +3,7 @@
 **Full-action reinforcement learning for collision-aware highway merging**  
 Automotive AI Systems · Ajou University · 2026
 
-A three-person course project on autonomous driving in `highway-env`. I was responsible for **merge-v0**, from reward analysis and simulator implementation to policy training and held-out evaluation.
+A three-person autonomous driving project using `highway-env`. I was responsible for **merge-v0**, from reward analysis and simulator implementation to policy training and held-out evaluation.
 
 <p align="center">
   <img src="assets/merge_demo.gif" width="640" alt="Trained policy driving through the highway merge simulation">
@@ -17,9 +17,7 @@ A three-person course project on autonomous driving in `highway-env`. I was resp
 | Held-out original-environment test (500 seeds) | **14.9552** | **17.00** | **0 / 500** |
 | Public notebook evaluation (5 seeds) | 15.038 | 17.0 | — |
 
-The held-out test uses seeds 2,000,000–2,000,499. Return standard deviation was 0.4453; the lowest return was 14.0308. Across ten groups of 50 seeds, average returns ranged from 14.819 to 15.042. Zero observed collisions is not a guarantee of zero collisions on unseen seeds.
-
-The final course leaderboard uses 50 private seeds; my local evaluations used separate seed sets.
+The held-out test uses seeds 2,000,000–2,000,499. Return standard deviation was 0.4453; the lowest return was 14.0308. Across ten groups of 50 seeds, average returns ranged from 14.819 to 15.042. The course evaluation used 50 private seeds, separate from the local test set.
 
 ### Official team results
 
