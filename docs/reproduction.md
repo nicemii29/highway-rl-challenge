@@ -30,3 +30,20 @@ The saved 500-seed evaluation uses the original environment and a separately sel
 Run Steps 0–4, including the simulator parity check before training. Use a fresh working directory to avoid silently resuming existing Stage1.pt, Stage2.pt, Stage3.pt or Best.pt artifacts. Allow roughly seven hours for a full training run, depending on hardware. Parallel random sampling may prevent bit-for-bit reproducibility.
 
 For the optional training checkpoint download cell, use Colab, or skip the download cell and copy/save the weight locally.
+
+## Using the Python modules
+
+The same pipeline is available as Python modules in [`merge-v0/src`](../merge-v0/src). Install the requirements, then run the commands from the `merge-v0` directory:
+
+```bash
+pip install -r requirements.txt
+cd merge-v0
+
+python -m src.simulator                                 # environment check + simulator parity check
+python -m src.evaluate --weights merge-v0.pt            # public 5-seed evaluation
+python -m src.evaluate --weights merge-v0.pt --heldout  # + 500 held-out seeds (2,000,000–2,000,499)
+python -m src.train --out-dir highway_runs              # full four-stage training (writes Best.pt)
+python -m src.train --out-dir smoke --smoke             # short run to check the pipeline end to end
+```
+
+With the final checkpoint, `src.evaluate` gives a mean return of 15.038 (17.0 steps) on the five public seeds, and 14.9552 (17.00 steps, 0 / 500 collisions) on the held-out seeds. `evaluate.py --gif-dir <dir>` also saves GIFs and needs display dependencies, as in Step 7. `train.py` reuses stage checkpoints found in `--out-dir`, so use a fresh directory for a clean run. `--smoke` only shrinks iteration counts and batch sizes for a quick pipeline check.

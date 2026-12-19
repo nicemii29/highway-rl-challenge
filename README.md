@@ -77,6 +77,12 @@ The validation set size varies across training stages.
 
 - [merge-v0 notebook](merge-v0/merge-v0.ipynb): training and evaluation workflow with experiment results.
 - [merge-v0 checkpoint](merge-v0/merge-v0.pt): final submitted model weights.
+- [merge-v0 source code](merge-v0/src): the training and evaluation pipeline as Python modules.
+  - [`model.py`](merge-v0/src/model.py): residual dueling Q-network and merge-specific features
+  - [`agent.py`](merge-v0/src/agent.py): DQN agent, full-action replay buffer and hyperparameters
+  - [`simulator.py`](merge-v0/src/simulator.py): observation wrapper, Numba training simulator and parity check
+  - [`train.py`](merge-v0/src/train.py): four-stage training pipeline
+  - [`evaluate.py`](merge-v0/src/evaluate.py): evaluation in the original environment (public seeds, held-out test, GIFs)
 - [Detailed development notes (Korean)](docs/technical-notes-ko.md): experiments, unsuccessful approaches and technical lessons.
 - [Reproduction guide](docs/reproduction.md): setup, evaluation and optional training.
 
