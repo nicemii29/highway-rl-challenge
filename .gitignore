@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+Best.pt
+Stage*.pt
+Last_checkpoint.pt
+highway_runs/
+*.mp4
+merge-v0_seed_*.gif

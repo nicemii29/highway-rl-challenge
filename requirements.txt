@@ -1,0 +1,9 @@
+gymnasium==1.4.0
+highway-env
+torch
+numpy
+numba
+matplotlib
+imageio
+ipython
+jupyter
